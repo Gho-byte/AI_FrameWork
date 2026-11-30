@@ -41,6 +41,21 @@ struct Tensor {
       *(values + i) = 0.0f;
   }
 
+  int transpose(Tensor* dst)
+  {
+    if (rows != dst->cols || cols != dst->rows) return -1;
+
+    for (int row = 0; row < dst->rows; row++)
+    {
+      for (int col = 0; col < dst->cols; col++)
+      {
+        *(dst->values + dst->cols * row + col) = *(values + cols * col + row);
+      }
+    }
+
+    return 0;
+  }
+
 };
 
 void fast_mul(Tensor* A, Tensor* B, Tensor* C)
@@ -68,28 +83,32 @@ void long_mul(Tensor* A, Tensor* B, Tensor* C)
 }
 
 int main() {
-  Tensor A = Tensor(1024, 1024, 4.6f);
-  Tensor B = Tensor(1024, 1024, 8.9f);
-  Tensor C = Tensor(1024, 1024, 0.0f);
+  Tensor A = Tensor(3, 4);
+  Tensor B = Tensor(4, 3, 5.8);
+  B.transpose(&A);
+  cout << A.values[0] << endl;
+  // Tensor A = Tensor(1024, 1024, 4.6f);
+  // Tensor B = Tensor(1024, 1024, 8.9f);
+  // Tensor C = Tensor(1024, 1024, 0.0f);
 
-  auto fast_start = high_resolution_clock::now();
-  fast_mul(&A, &B, &C);
-  auto fast_end = high_resolution_clock::now();
-  auto fast_duration = std::chrono::duration_cast<std::chrono::milliseconds>(fast_end - fast_start);
+  // auto fast_start = high_resolution_clock::now();
+  // fast_mul(&A, &B, &C);
+  // auto fast_end = high_resolution_clock::now();
+  // auto fast_duration = std::chrono::duration_cast<std::chrono::milliseconds>(fast_end - fast_start);
 
-  cout << "First Value in C: " << C.values[0] << endl;
+  // cout << "First Value in C: " << C.values[0] << endl;
 
-  C.FillTensor(0.0f);
+  // C.FillTensor(0.0f);
 
-  auto long_start = high_resolution_clock::now();
-  long_mul(&A, &B, &C);
-  auto long_end = high_resolution_clock::now();
-  auto long_duration = std::chrono::duration_cast<std::chrono::milliseconds>(long_end - long_start);
+  // auto long_start = high_resolution_clock::now();
+  // long_mul(&A, &B, &C);
+  // auto long_end = high_resolution_clock::now();
+  // auto long_duration = std::chrono::duration_cast<std::chrono::milliseconds>(long_end - long_start);
 
-  cout << "Fast Function Duration : " << fast_duration.count() << "ms" << endl;
-  cout << "Long Function Duration : " << long_duration.count() << "ms" << endl;
+  // cout << "Fast Function Duration : " << fast_duration.count() << "ms" << endl;
+  // cout << "Long Function Duration : " << long_duration.count() << "ms" << endl;
 
-  cout << "First Value in C: " << C.values[0] << endl;
+  // cout << "First Value in C: " << C.values[0] << endl;
 
   return 0;
 }
