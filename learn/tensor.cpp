@@ -37,9 +37,8 @@ struct Tensor {
     for (size_t i = 0; i < real_size; i++)
       *(values + i) = fill;
 
-    if (real_size < pollSize)
-      for (size_t i = real_size; i < pollSize; i++)
-        *(values + i) = 0.0f;
+    for (size_t i = real_size; i < pollSize; i++)
+      *(values + i) = 0.0f;
   }
 
 };
